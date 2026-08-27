@@ -4,7 +4,7 @@ import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.model.chat.ChatLanguageModel;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.model.embedding.onnx.allminilml6v2q.AllMiniLmL6V2QuantizedEmbeddingModel;
-import dev.langchain4j.model.openai.OpenAiChatModel;
+import dev.langchain4j.model.googleai.GoogleAiGeminiChatModel;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
 import dev.langchain4j.store.embedding.EmbeddingStore;
@@ -20,10 +20,10 @@ public class LangChainConfig {
 
     @Bean
     public ChatLanguageModel chatLanguageModel(@Value("${gemini.api.key}") String apiKey) {
-        return OpenAiChatModel.builder()
+        return GoogleAiGeminiChatModel.builder()
                 .apiKey(apiKey)
-                .baseUrl("https://generativelanguage.googleapis.com/v1beta/openai/")
-                .modelName("gemini-3.5-flash")
+                .modelName("gemini-2.5-flash")
+                .timeout(java.time.Duration.ofMinutes(3))
                 .build();
     }
 

@@ -1,0 +1,13 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!target/*.jar
+*.class
+*.jar
+*.war
+*.ear
+*.log
+.idea/
+.vscode/
+.git/
+.gitignore
+*.iml

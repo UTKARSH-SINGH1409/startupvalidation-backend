@@ -65,10 +65,12 @@ public class GlobalExceptionHandler {
         }
         
         // Prevent leaking internal NPE messages or similar internal runtime errors
-        if (ex instanceof NullPointerException || message == null || message.contains("java.lang")) {
+        if (ex instanceof NullPointerException || message == null || message.contains("java.lang") || message.contains("java.util")) {
             error.put("message", "An unexpected internal error occurred.");
             status = HttpStatus.INTERNAL_SERVER_ERROR;
         }
+
+        ex.printStackTrace();
 
         return new ResponseEntity<>(error, status);
     }
