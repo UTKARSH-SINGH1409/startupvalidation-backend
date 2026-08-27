@@ -7,6 +7,9 @@ public class ValidationResponse {
     private int riskScore;
     private String verdict;
     private String feedback;
+    private boolean isMock;
+    private String marketReport;
+    private String criticReport;
 
     public ValidationResponse() {
     }
@@ -16,13 +19,19 @@ public class ValidationResponse {
             int competitionScore,
             int riskScore,
             String verdict,
-            String feedback) {
+            String feedback,
+            boolean isMock,
+            String marketReport,
+            String criticReport) {
 
         this.marketScore = marketScore;
         this.competitionScore = competitionScore;
         this.riskScore = riskScore;
         this.verdict = verdict;
         this.feedback = feedback;
+        this.isMock = isMock;
+        this.marketReport = marketReport;
+        this.criticReport = criticReport;
     }
 
     public int getMarketScore() {
@@ -63,5 +72,29 @@ public class ValidationResponse {
 
     public void setFeedback(String feedback) {
         this.feedback = feedback;
+    }
+
+    public boolean isMock() {
+        return isMock;
+    }
+
+    public void setMock(boolean mock) {
+        isMock = mock;
+    }
+
+    public String getMarketReport() {
+        return marketReport;
+    }
+
+    public void setMarketReport(String marketReport) {
+        this.marketReport = marketReport;
+    }
+
+    public String getCriticReport() {
+        return criticReport;
+    }
+
+    public void setCriticReport(String criticReport) {
+        this.criticReport = criticReport;
     }
 }

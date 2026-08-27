@@ -12,8 +12,9 @@ import com.utkarsh.startupvalidation.security.JwtUtil;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.stream.Collectors;
 
@@ -28,6 +29,10 @@ public class UserService {
 
     @Autowired
     private JwtUtil jwtUtil;
+
+    @Autowired
+    @Lazy
+    private IdeaInteractionService ideaInteractionService;
 
     public User register(RegisterRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
@@ -108,7 +113,7 @@ public class UserService {
                 idea.getCreatedAt(),
                 user.getId(),
                 user.getName(),
-                0.0 // Could be fetched via IdeaInteractionService if needed, but 0.0 is fine for basic profile
+                ideaInteractionService.getAverageRating(idea.getId())
         )).collect(Collectors.toList()));
         
         return response;
